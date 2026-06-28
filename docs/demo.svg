@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 624" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif">
+  <defs>
+    <style>
+      .lbl{fill:#2dd4bf;font-size:11px;font-weight:700;letter-spacing:2px;}
+      .note{fill:#8b949e;font-size:13px;}
+      .muted{fill:#6e7681;font-size:11.5px;}
+      .body{fill:#c9d1d9;font-size:13px;}
+      .fname{fill:#2dd4bf;font-size:12.5px;font-weight:700;}
+    </style>
+  </defs>
+
+  <!-- window -->
+  <rect x="4" y="4" width="992" height="616" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <!-- title bar -->
+  <path d="M4,16 a12,12 0 0 1 12,-12 h968 a12,12 0 0 1 12,12 v28 h-992 z" fill="#11161f"/>
+  <line x1="4" y1="44" x2="996" y2="44" stroke="#30363d"/>
+  <circle cx="26" cy="24" r="6" fill="#ff5f57"/>
+  <circle cx="46" cy="24" r="6" fill="#febc2e"/>
+  <circle cx="66" cy="24" r="6" fill="#28c840"/>
+  <text x="500" y="28" fill="#8b949e" font-size="13" text-anchor="middle">Personal Knowledge Assistant · Obsidian Vault (482 notes)</text>
+
+  <!-- column separators -->
+  <line x1="266" y1="44" x2="266" y2="620" stroke="#21262d"/>
+  <line x1="716" y1="44" x2="716" y2="620" stroke="#21262d"/>
+
+  <!-- ============ LEFT: KNOWLEDGE BASE ============ -->
+  <text x="34" y="86" class="lbl">KNOWLEDGE BASE</text>
+  <rect x="28" y="98" width="210" height="30" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="42" y="118" class="muted">⌕  Search notes…</text>
+
+  <!-- note rows -->
+  <g>
+    <rect x="30" y="150" width="13" height="11" rx="2" fill="#3b424d"/><text x="52" y="160" class="note">Retrieval-Augmented Gen.</text>
+    <rect x="30" y="175" width="13" height="11" rx="2" fill="#3b424d"/><text x="52" y="185" class="note">Transformers &amp; Attention</text>
+    <rect x="30" y="200" width="13" height="11" rx="2" fill="#3b424d"/><text x="52" y="210" class="note">Vector Databases</text>
+    <!-- highlighted -->
+    <rect x="22" y="222" width="222" height="24" rx="6" fill="#1b2230"/>
+    <rect x="30" y="227" width="13" height="11" rx="2" fill="#2dd4bf"/><text x="52" y="237" fill="#f0f6fc" font-size="13" font-weight="700">smart-chunking.md</text>
+    <rect x="30" y="262" width="13" height="11" rx="2" fill="#3b424d"/><text x="52" y="272" class="note">faiss-index-notes.md</text>
+    <rect x="30" y="287" width="13" height="11" rx="2" fill="#3b424d"/><text x="52" y="297" class="note">sentence-embeddings.md</text>
+    <rect x="30" y="312" width="13" height="11" rx="2" fill="#3b424d"/><text x="52" y="322" class="note">Reinforcement Learning</text>
+    <rect x="30" y="337" width="13" height="11" rx="2" fill="#3b424d"/><text x="52" y="347" class="note">Computer Vision</text>
+  </g>
+
+  <!-- index status -->
+  <circle cx="36" cy="556" r="5" fill="#2dd4bf"/>
+  <text x="48" y="561" fill="#2dd4bf" font-size="11.5" font-weight="700" letter-spacing="1">INDEX READY</text>
+  <text x="34" y="582" class="muted">2,914 chunks · FAISS · all-MiniLM-L6-v2</text>
+
+  <!-- ============ MIDDLE: CHAT ============ -->
+  <text x="290" y="86" class="lbl">CHAT</text>
+
+  <!-- user bubble -->
+  <rect x="388" y="98" width="302" height="58" rx="12" fill="#21283400" />
+  <rect x="388" y="98" width="302" height="58" rx="12" fill="#1f2733"/>
+  <text x="406" y="122" class="body">What is smart chunking and why does it</text>
+  <text x="406" y="142" class="body">matter for retrieval quality?</text>
+  <text x="690" y="172" class="muted" text-anchor="end">You</text>
+
+  <!-- assistant bubble -->
+  <rect x="290" y="190" width="400" height="178" rx="12" fill="#0c1f17" stroke="#1f3d33" stroke-width="1.5"/>
+  <circle cx="312" cy="214" r="9" fill="#0d2b22" stroke="#2dd4bf"/><circle cx="312" cy="214" r="3.5" fill="#2dd4bf"/>
+  <text x="330" y="219" class="muted">Assistant</text>
+  <text x="312" y="248" class="body">Smart chunking splits markdown notes along their</text>
+  <text x="312" y="268" class="body">heading and section boundaries rather than at a fixed</text>
+  <text x="312" y="288" class="body">token count. This keeps each chunk semantically self-</text>
+  <text x="312" y="308" class="body">contained, so retrieved context stays coherent and the</text>
+  <text x="312" y="328" class="body">model gets cleaner, on-topic passages to ground its</text>
+  <text x="312" y="348" class="body">answer — improving relevance and reducing noise.</text>
+
+  <!-- sources -->
+  <text x="290" y="392" font-size="13">
+    <tspan fill="#8b949e">Sources: </tspan><tspan class="fname">smart-chunking.md</tspan><tspan fill="#6e7681">  ·  </tspan><tspan class="fname">faiss-index-notes.md</tspan>
+  </text>
+
+  <!-- input -->
+  <rect x="290" y="548" width="400" height="42" rx="21" fill="#161b22" stroke="#30363d"/>
+  <text x="312" y="574" class="muted">Ask your notes anything…</text>
+  <circle cx="670" cy="569" r="16" fill="#1f6feb"/>
+  <path d="M663,569 h11 m-5,-5 l5,5 l-5,5" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ============ RIGHT: RETRIEVED CONTEXT ============ -->
+  <text x="732" y="86" class="lbl">RETRIEVED CONTEXT</text>
+
+  <!-- card 1 -->
+  <rect x="734" y="98" width="232" height="92" rx="10" fill="#161b22" stroke="#2a3038"/>
+  <text x="752" y="120" class="fname">smart-chunking.md</text>
+  <text x="950" y="120" class="muted" text-anchor="end">0.91</text>
+  <text x="752" y="141" class="muted">"…segment notes along heading and</text>
+  <text x="752" y="156" class="muted">section boundaries to preserve</text>
+  <text x="752" y="171" class="muted">semantic coherence for retrieval…"</text>
+  <rect x="752" y="178" width="118" height="0" />
+  <rect x="752" y="-0" width="0" height="0"/>
+  <rect x="752" y="176" width="120" height="0"/>
+  <rect x="752" y="174" width="0" height="0"/>
+
+  <!-- card 2 -->
+  <rect x="734" y="200" width="232" height="92" rx="10" fill="#161b22" stroke="#2a3038"/>
+  <text x="752" y="222" class="fname">faiss-index-notes.md</text>
+  <text x="950" y="222" class="muted" text-anchor="end">0.86</text>
+  <text x="752" y="243" class="muted">"…coherent chunks yield tighter</text>
+  <text x="752" y="258" class="muted">nearest-neighbour clusters, so top-k</text>
+  <text x="752" y="273" class="muted">search returns more relevant hits…"</text>
+
+  <!-- card 3 -->
+  <rect x="734" y="302" width="232" height="92" rx="10" fill="#161b22" stroke="#2a3038"/>
+  <text x="752" y="324" class="fname">sentence-embeddings.md</text>
+  <text x="950" y="324" class="muted" text-anchor="end">0.79</text>
+  <text x="752" y="345" class="muted">"…each chunk is encoded by a</text>
+  <text x="752" y="360" class="muted">sentence-transformer into a dense</text>
+  <text x="752" y="375" class="muted">vector for cosine similarity…"</text>
+
+  <!-- pills -->
+  <rect x="752" y="176" width="112" height="20" rx="10" fill="#1b2230" stroke="#2a3038"/><text x="760" y="190" fill="#8b949e" font-size="10.5">§ Chunking strategy</text>
+  <rect x="752" y="278" width="108" height="20" rx="10" fill="#1b2230" stroke="#2a3038"/><text x="760" y="292" fill="#8b949e" font-size="10.5">§ Similarity search</text>
+  <rect x="752" y="380" width="112" height="20" rx="10" fill="#1b2230" stroke="#2a3038"/><text x="760" y="394" fill="#8b949e" font-size="10.5">§ Embedding model</text>
+
+  <text x="732" y="561" class="muted">Top-3 of k=5 retrieved · cosine similarity</text>
+</svg>

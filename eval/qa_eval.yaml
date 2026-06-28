@@ -1,0 +1,65 @@
+# Retrieval evaluation set.
+#
+# Each item is a question plus the note(s) that *should* be retrieved to answer
+# it. Matching is at the note (source file) level: a question is a "hit" if any
+# of its expected sources appears in the top-k retrieved chunks.
+#
+# Edit freely — add your own questions and expected sources as you grow the
+# vault. `expected` accepts a single filename or a list (any match counts).
+
+- question: "How does multi-head attention work?"
+  expected: "Attention Is All You Need.md"
+
+- question: "Why is dot-product attention scaled by 1 over sqrt of d_k?"
+  expected: "Attention Is All You Need.md"
+
+- question: "What does the sinusoidal positional encoding do?"
+  expected: "Attention Is All You Need.md"
+
+- question: "What is masked language modeling?"
+  expected: "BERT.md"
+
+- question: "What is the next sentence prediction objective?"
+  expected: "BERT.md"
+
+- question: "How does RAG reduce hallucination?"
+  expected: "Retrieval-Augmented Generation.md"
+
+- question: "What is the difference between RAG-Sequence and RAG-Token?"
+  expected: "Retrieval-Augmented Generation.md"
+
+- question: "How does DPR train with in-batch negatives?"
+  expected: "Dense Passage Retrieval.md"
+
+- question: "Why use a dual encoder for passage retrieval?"
+  expected: "Dense Passage Retrieval.md"
+
+- question: "How does Sentence-BERT produce fixed-size sentence embeddings?"
+  expected: "Sentence-BERT.md"
+
+- question: "Why is mean pooling used over BERT token outputs?"
+  expected: "Sentence-BERT.md"
+
+- question: "Which FAISS index type suits a small personal collection?"
+  expected: "FAISS.md"
+
+- question: "What is product quantization in FAISS?"
+  expected: "FAISS.md"
+
+- question: "How does LoRA reduce the number of trainable parameters?"
+  expected: "LoRA.md"
+
+- question: "Does LoRA add latency at inference time?"
+  expected: "LoRA.md"
+
+- question: "What is chain-of-thought prompting?"
+  expected: "Chain-of-Thought Prompting.md"
+
+- question: "Does chain-of-thought reasoning help small models?"
+  expected: "Chain-of-Thought Prompting.md"
+
+# Questions whose answer legitimately lives in more than one note.
+- question: "Why normalize embeddings before inner-product search?"
+  expected:
+    - "FAISS.md"
+    - "Dense Passage Retrieval.md"

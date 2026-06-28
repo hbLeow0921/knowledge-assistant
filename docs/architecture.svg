@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 760" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="tl" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#2dd4bf"/>
+    </marker>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .ttl{fill:#f1f5f9;font-size:23px;font-weight:700;}
+      .desc{fill:#94a3b8;font-size:14.5px;}
+      .lane{fill:#7c93f0;font-size:14px;font-weight:700;letter-spacing:2px;}
+      .pill{fill:#cbd5e1;font-size:12.5px;font-weight:600;}
+      .edge{stroke:#2dd4bf;stroke-width:2.5;fill:none;}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1300" height="760" fill="#0a0e17"/>
+
+  <!-- header -->
+  <text x="65" y="78" fill="#5eead4" font-size="15" font-weight="700" letter-spacing="3">NLP · RAG · LLM</text>
+  <text x="64" y="124" fill="#f8fafc" font-size="40" font-weight="800">Personal Knowledge Assistant — System Architecture</text>
+  <text x="65" y="158" fill="#94a3b8" font-size="17">Natural-language Q&amp;A over a personal Obsidian vault of AI/ML paper summaries</text>
+
+  <!-- ============ OFFLINE LANE ============ -->
+  <text x="65" y="238" class="lane">OFFLINE · INDEXING PIPELINE</text>
+
+  <!-- box1 vault -->
+  <rect x="65" y="262" width="235" height="150" rx="14" fill="#131a2a" stroke="#243049" stroke-width="1.5"/>
+  <text x="89" y="305" class="ttl">Obsidian Vault</text>
+  <text x="89" y="336" class="desc">Markdown notes &amp;</text>
+  <text x="89" y="357" class="desc">paper summaries</text>
+  <rect x="89" y="372" width="52" height="26" rx="13" fill="#1e293b" stroke="#334155"/>
+  <text x="115" y="389" class="pill" text-anchor="middle">.md</text>
+  <rect x="151" y="372" width="92" height="26" rx="13" fill="#1e293b" stroke="#334155"/>
+  <text x="197" y="389" class="pill" text-anchor="middle">headings</text>
+
+  <!-- box2 chunking -->
+  <rect x="375" y="262" width="235" height="150" rx="14" fill="#131a2a" stroke="#243049" stroke-width="1.5"/>
+  <text x="399" y="305" class="ttl">Smart Chunking</text>
+  <text x="399" y="336" class="desc">Markdown-aware split</text>
+  <text x="399" y="357" class="desc">on heading / section</text>
+  <text x="399" y="378" class="desc">boundaries → coherent</text>
+  <text x="399" y="399" class="desc">semantic chunks</text>
+
+  <!-- box3 embeddings -->
+  <rect x="685" y="262" width="235" height="150" rx="14" fill="#131a2a" stroke="#243049" stroke-width="1.5"/>
+  <text x="709" y="305" class="ttl">Embeddings</text>
+  <text x="709" y="336" class="desc">Sentence-Transformer</text>
+  <text x="709" y="357" class="desc">encodes each chunk</text>
+  <text x="709" y="378" class="desc">into a dense vector</text>
+
+  <!-- box4 faiss -->
+  <rect x="995" y="262" width="240" height="150" rx="14" fill="#131a2a" stroke="#243049" stroke-width="1.5"/>
+  <text x="1019" y="305" class="ttl">FAISS Index</text>
+  <text x="1019" y="336" class="desc">Vector store for fast</text>
+  <text x="1019" y="357" class="desc">similarity search</text>
+  <rect x="1019" y="372" width="128" height="26" rx="13" fill="#1e293b" stroke="#334155"/>
+  <text x="1083" y="389" class="pill" text-anchor="middle">top-k retrieval</text>
+
+  <!-- offline arrows -->
+  <path class="edge" d="M300,337 H372" marker-end="url(#tl)"/>
+  <path class="edge" d="M610,337 H682" marker-end="url(#tl)"/>
+  <path class="edge" d="M920,337 H992" marker-end="url(#tl)"/>
+
+  <!-- ============ ONLINE LANE ============ -->
+  <text x="65" y="540" class="lane">ONLINE · QUERY-TIME RETRIEVAL</text>
+
+  <!-- box1 question -->
+  <rect x="65" y="562" width="235" height="150" rx="14" fill="#131a2a" stroke="#243049" stroke-width="1.5"/>
+  <text x="89" y="605" class="ttl">User Question</text>
+  <text x="89" y="636" class="desc">Natural-language</text>
+  <text x="89" y="657" class="desc">query, e.g. "What is</text>
+  <text x="89" y="678" class="desc">smart chunking?"</text>
+
+  <!-- box2 retrieve -->
+  <rect x="375" y="562" width="235" height="150" rx="14" fill="#131a2a" stroke="#243049" stroke-width="1.5"/>
+  <text x="399" y="605" class="ttl">Retrieve Context</text>
+  <text x="399" y="636" class="desc">Embed query → search</text>
+  <text x="399" y="657" class="desc">FAISS → pull the most</text>
+  <text x="399" y="678" class="desc">relevant chunks</text>
+
+  <!-- box3 llm -->
+  <rect x="685" y="562" width="235" height="150" rx="14" fill="#131a2a" stroke="#243049" stroke-width="1.5"/>
+  <text x="709" y="605" class="ttl">LLM Generation</text>
+  <text x="709" y="636" class="desc">Question + retrieved</text>
+  <text x="709" y="657" class="desc">context → grounded,</text>
+  <text x="709" y="678" class="desc">prompt-augmented answer</text>
+
+  <!-- box4 grounded answer (highlight) -->
+  <rect x="995" y="562" width="240" height="150" rx="14" fill="#0c1f1b" stroke="#2dd4bf" stroke-width="2" filter="url(#glow)"/>
+  <text x="1019" y="605" class="ttl">Grounded Answer</text>
+  <text x="1019" y="636" class="desc">Cited, source-aware</text>
+  <text x="1019" y="657" class="desc">response — no</text>
+  <text x="1019" y="678" class="desc">hallucinated facts</text>
+
+  <!-- online arrows -->
+  <path class="edge" d="M300,637 H372" marker-end="url(#tl)"/>
+  <path class="edge" d="M610,637 H682" marker-end="url(#tl)"/>
+  <path class="edge" d="M920,637 H992" marker-end="url(#tl)"/>
+
+  <!-- dashed: FAISS index -> retrieve context -->
+  <path d="M1115,412 V470 H492 V558" stroke="#2dd4bf" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#tl)"/>
+  <text x="1095" y="455" fill="#94a3b8" font-size="14" text-anchor="end">FAISS index queried at runtime</text>
+
+  <!-- stack footer -->
+  <line x1="65" y1="740" x2="1235" y2="740" stroke="#1e293b" stroke-width="1"/>
+  <text x="65" y="730" font-size="13.5"><tspan fill="#64748b" font-weight="700" letter-spacing="1">STACK&#160;&#160;&#160;</tspan><tspan fill="#94a3b8">Python · FAISS · Sentence-Transformers · RAG · LLM Integration · Information Retrieval · Obsidian</tspan></text>
+</svg>

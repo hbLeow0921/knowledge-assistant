@@ -1,0 +1,11 @@
+# Core
+sentence-transformers>=2.7.0
+faiss-cpu>=1.8.0
+numpy>=1.26
+pyyaml>=6.0
+
+# LLM backend (local)
+ollama>=0.3.0
+
+# UI
+streamlit>=1.36

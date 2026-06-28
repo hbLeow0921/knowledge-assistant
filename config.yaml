@@ -1,0 +1,39 @@
+# Personal Knowledge Assistant configuration
+
+vault:
+  # Path to your Obsidian vault. Defaults to the bundled sample vault.
+  path: "vault"
+  glob: "**/*.md"
+
+chunking:
+  # Target chunk size in characters (chunks are split on heading/section
+  # boundaries first, then large sections are softly split near this size).
+  target_chars: 1200
+  # Hard maximum; a section larger than this is split into multiple chunks.
+  max_chars: 1800
+  # Overlap (in characters) carried between sub-splits of a large section.
+  overlap_chars: 150
+  # Smallest standalone chunk; tiny trailing fragments are merged backwards.
+  min_chars: 200
+
+embeddings:
+  model: "sentence-transformers/all-MiniLM-L6-v2"
+  # Normalize vectors so inner-product == cosine similarity.
+  normalize: true
+  batch_size: 64
+
+index:
+  # Where the FAISS index + chunk metadata are stored.
+  dir: "storage"
+
+retrieval:
+  top_k: 5
+  # Drop retrieved chunks below this cosine score (0 disables filtering).
+  min_score: 0.15
+
+llm:
+  backend: "ollama"
+  model: "llama3.1:8b"
+  host: "http://localhost:11434"
+  temperature: 0.2
+  num_ctx: 8192
